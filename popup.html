@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExactApp Cloner v1.0</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="ExactApp" class="brand-icon" width="30" height="30">
+        <div>
+          <div class="brand-title">ExactApp Cloner v2.0</div>
+          <div class="brand-sub">1:1 Copy-to-Copy UI, Motion &amp; Deep App Logic</div>
+        </div>
+      </div>
+      <span id="status-pill" class="pill">Ready</span>
+    </header>
+
+    <div id="error-box" class="error-box" hidden></div>
+
+    <!-- IDLE CONFIGURATION CARD -->
+    <section id="idle-card" class="card">
+      <div class="steps-strip" aria-label="Workflow">
+        <div class="step-item"><span class="step-num">1</span><span>Analyze App</span></div>
+        <span class="step-sep"></span>
+        <div class="step-item"><span class="step-num">2</span><span>Guided Tabs</span></div>
+        <span class="step-sep"></span>
+        <div class="step-item"><span class="step-num">3</span><span>2 AI Prompts</span></div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Target Full-Stack Clone Architecture</label>
+        <div class="seg-group">
+          <button id="stack-nextjs" class="seg-btn active" type="button">Next.js + TS</button>
+          <button id="stack-vite" class="seg-btn" type="button">React + Vite</button>
+          <button id="stack-html" class="seg-btn" type="button">HTML / Vanilla</button>
+        </div>
+      </div>
+
+      <label class="switch-row" for="cdp-toggle">
+        <span class="switch-text">
+          <span class="switch-title">CDP Deep Server &amp; Bundle Capture</span>
+          <span class="switch-sub" id="cdp-sub">On · Network bodies, WebSockets, V8 chunks &amp; IndexedDB</span>
+        </span>
+        <input type="checkbox" id="cdp-toggle" class="switch-input" role="switch" checked>
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+      </label>
+
+      <div class="field-group">
+        <div class="field-row">
+          <label class="field-label" for="custom-prompt">Cloning Instructions (Optional)</label>
+          <span class="field-opt">Added to both prompts</span>
+        </div>
+        <textarea
+          id="custom-prompt"
+          class="prompt-input"
+          rows="2"
+          placeholder="e.g. Clone this entire dashboard/editor 1:1 with working canvas tools, state stores &amp; backend API routes..."
+        ></textarea>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset="Clone this entire web app 1:1 with exact UI design, micro-interactions, client state engine, and working backend APIs.">Full 1:1 Web App</button>
+          <button type="button" class="preset-chip" data-preset="Focus deeply on the visual canvas/editor mechanics, undo/redo stack, keyboard shortcuts, and inspector bindings.">Canvas / Editor Focus</button>
+          <button type="button" class="preset-chip" data-preset="Reconstruct every server endpoint, database table, realtime stream, and RBAC permission rule with zero mocks.">Full Backend &amp; DB</button>
+        </div>
+      </div>
+
+      <button id="btn-analyze" class="btn btn-primary btn-hero" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Analyze Logged-In Web App</span>
+      </button>
+
+      <div class="row">
+        <button id="btn-pick-only" class="btn" type="button">🎯 Pin Specific Panel / Modal</button>
+        <button id="btn-open-studio-idle" class="btn" type="button">Clone Studio ↗</button>
+      </div>
+
+      <div class="shortcut-row">
+        <span>Analyze: <kbd>Alt+Shift+W</kbd></span>
+        <span>Compile 2x: <kbd>Alt+Shift+G</kbd></span>
+      </div>
+    </section>
+
+    <!-- ACTIVE LIVE ANALYSIS CARD -->
+    <section id="analyzing-card" class="card" hidden>
+      <div class="rec-banner">
+        <span class="rec-dot"></span>
+        <span id="live-title">Analyzing Web App Live…</span>
+      </div>
+      <p class="hint">
+        Follow the <strong>Guided Exploration HUD</strong> on the page to click any unvisited tabs or modals so lazy server responses &amp; chunks are captured—or auto-probe safe tabs below.
+      </p>
+      <div class="mini-stats" id="live-stats">1 view · 0 APIs · 0 bundles · 0% coverage</div>
+      <button id="btn-compile-now" class="btn btn-primary btn-hero" type="button">
+        <span>✦ Finish &amp; Compile 2 Master AI Prompts</span>
+      </button>
+      <div class="row">
+        <button id="btn-auto-probe" class="btn" type="button">⚡ Auto-Probe Tabs</button>
+        <button id="btn-pin-modal" class="btn" type="button">🎯 + Pin Modal</button>
+        <button id="btn-stop" class="btn btn-danger" type="button">Stop</button>
+      </div>
+    </section>
+
+    <!-- DUAL PROMPTS RESULT CARD -->
+    <section id="results-card" class="card" hidden>
+      <div class="section-head">
+        <span class="section-title">Latest Compiled Dual Prompts</span>
+        <button id="btn-open-studio" class="link-btn" type="button">Open Full Studio ↗</button>
+      </div>
+      <div id="res-app-name" class="target-code">Web Application</div>
+      <div id="res-stats" class="stats-line">1 view · 0 endpoints · 0 handlers</div>
+
+      <div class="dual-box p1-box">
+        <div class="dual-head">
+          <span class="dual-tag p1">Prompt 1 · 1:1 Copy-to-Copy UI &amp; Motion</span>
+          <span id="p1-kb" class="kb-tag">0 KB</span>
+        </div>
+        <div class="row">
+          <button id="btn-copy-p1" class="btn btn-primary" type="button">Copy Prompt 1 (1:1 UI)</button>
+          <button id="btn-dl-p1" class="btn btn-compact" type="button">.md</button>
+          <button id="btn-dl-html" class="btn btn-compact" type="button" title="Download Standalone 1:1 HTML/CSS Visual Preview">.html</button>
+        </div>
+      </div>
+
+      <div class="dual-box p2-box">
+        <div class="dual-head">
+          <span class="dual-tag p2">Prompt 2 · Client &amp; Server Logic</span>
+          <span id="p2-kb" class="kb-tag green">0 KB</span>
+        </div>
+        <div class="row">
+          <button id="btn-copy-p2" class="btn btn-green" type="button">Copy Prompt 2 (Core Logic)</button>
+          <button id="btn-dl-p2" class="btn btn-compact" type="button">.md</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

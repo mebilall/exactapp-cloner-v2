@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExactApp Clone Studio v2.0 — 1:1 Web App UI &amp; Multi-Subsystem Logic Workspace</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <div class="studio-app">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img src="icons/icon48.png" alt="ExactApp" class="logo" width="36" height="36">
+        <div>
+          <h1 id="app-title" class="app-title">ExactApp Clone Studio v2.0</h1>
+          <div id="app-meta" class="app-meta">Waiting for Super Live-Mode web app analysis session…</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span id="cov-pill" class="cov-pill">0% Ready</span>
+        <button id="btn-top-copy-p1" class="btn btn-dark" type="button">Copy Prompt 1 (1:1 UI &amp; Motion)</button>
+        <button id="btn-top-copy-p2" class="btn btn-green" type="button">Copy Prompt 2 (Business &amp; Server Logic)</button>
+        <button id="btn-dl-preview-html" class="btn" type="button">Download 1:1 UI Preview .html</button>
+        <button id="btn-export-json" class="btn" type="button">Export Evidence .json</button>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpi-strip">
+      <div class="kpi"><span class="kpi-label">1:1 Views &amp; Popovers</span><span class="kpi-val" id="k-views">0</span></div>
+      <div class="kpi"><span class="kpi-label">Inspector Bindings</span><span class="kpi-val" id="k-props">0</span></div>
+      <div class="kpi"><span class="kpi-label">APIs / WS / Streams</span><span class="kpi-val" id="k-apis">0</span></div>
+      <div class="kpi"><span class="kpi-label">Inferred DB Models</span><span class="kpi-val" id="k-db">0</span></div>
+      <div class="kpi"><span class="kpi-label">AST Bundles &amp; Algos</span><span class="kpi-val" id="k-bundles">0</span></div>
+      <div class="kpi"><span class="kpi-label">Handlers / Live Steps</span><span class="kpi-val" id="k-logic">0</span></div>
+    </section>
+
+    <nav class="tabbar" role="tablist">
+      <button class="tab active" data-tab="prompts" type="button">1. Dual Master Prompts + Subsystem Slices</button>
+      <button class="tab" data-tab="ui" type="button">2. 1:1 UI, CSS Baselines &amp; Popovers</button>
+      <button class="tab" data-tab="editor" type="button">3. Inspector Matrix, Canvas &amp; Live State Diffs</button>
+      <button class="tab" data-tab="server" type="button">4. Backend APIs, Realtime &amp; DB Schema</button>
+    </nav>
+
+    <main class="workspace">
+      <!-- TAB 1: SIDE-BY-SIDE DUAL PROMPTS + MASSIVE APP SUBSYSTEM SLICER -->
+      <section id="panel-prompts" class="tab-panel">
+        <div class="glass-card" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong style="font-size:13px;">Massive App Multi-Subsystem Slicer (Webflow / Framer / Canva Scale):</strong>
+            <span style="font-size:12px;color:rgba(20,23,28,0.65);margin-left:6px;">Feed the 2 Master Prompts below, or copy focused subsystem slices one-by-one for gigantic apps:</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn" id="slice-1a" type="button">Copy 1A: Shell &amp; CSS Tokens</button>
+            <button class="btn" id="slice-1b" type="button">Copy 1B: 1:1 Views, Popovers &amp; Motion</button>
+            <button class="btn" id="slice-2a" type="button">Copy 2A: Inspector &amp; Canvas Engine</button>
+            <button class="btn" id="slice-2b" type="button">Copy 2B: Stores, Handlers &amp; AST Algos</button>
+            <button class="btn" id="slice-2c" type="button">Copy 2C: Backend, DB &amp; Live Tests</button>
+          </div>
+        </div>
+
+        <div class="dual-grid">
+          <article class="glass-card prompt-col">
+            <div class="col-head">
+              <div>
+                <span class="badge blue">PROMPT 1 OF 2 · 1:1 COPY-TO-COPY UI</span>
+                <h2>Exact DOM, Verbatim CSS + Computed Baselines, Popovers &amp; ExactMotion</h2>
+              </div>
+              <div class="col-actions">
+                <span id="s-p1-kb" class="mono-tag">0 KB</span>
+                <button id="btn-p1-copy" class="btn btn-dark" type="button">Copy Prompt 1</button>
+                <button id="btn-p1-dl" class="btn" type="button">Download .md</button>
+              </div>
+            </div>
+            <textarea id="p1-textarea" class="code-viewer" readonly placeholder="Run 'Analyze Logged-In Web App', interact in Super Live Mode, and click 'Compile 1:1 UI Prompt + Deep Logic Prompt'…"></textarea>
+          </article>
+
+          <article class="glass-card prompt-col">
+            <div class="col-head">
+              <div>
+                <span class="badge green">PROMPT 2 OF 2 · COMPLETE INTERNAL &amp; SERVER LOGIC</span>
+                <h2>Inspector Matrix, Canvas/Undo Engine, Stores, AST Algorithms &amp; Backend</h2>
+              </div>
+              <div class="col-actions">
+                <span id="s-p2-kb" class="mono-tag">0 KB</span>
+                <button id="btn-p2-copy" class="btn btn-green" type="button">Copy Prompt 2</button>
+                <button id="btn-p2-dl" class="btn" type="button">Download .md</button>
+              </div>
+            </div>
+            <textarea id="p2-textarea" class="code-viewer" readonly placeholder="Prompt 2 (property-editing matrix, canvas/selection/undo mechanics, state stores, AST domain algorithms, backend APIs & live state-diff transcript) will appear here…"></textarea>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: 1:1 UI, CSS BASELINES & AUTO-PINNED POPOVERS -->
+      <section id="panel-ui" class="tab-panel" hidden>
+        <div id="ui-inspector-content" class="inspector-stack"></div>
+      </section>
+
+      <!-- TAB 3: INSPECTOR MATRIX, CANVAS, AST ALGORITHMS & LIVE STATE DIFFS -->
+      <section id="panel-editor" class="tab-panel" hidden>
+        <div id="editor-inspector-content" class="inspector-stack"></div>
+      </section>
+
+      <!-- TAB 4: SERVER APIS, GRAPHQL, WEBSOCKETS & DB SCHEMA -->
+      <section id="panel-server" class="tab-panel" hidden>
+        <div id="server-inspector-content" class="inspector-stack"></div>
+      </section>
+    </main>
+  </div>
+  <script src="dualPromptBuilder.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
